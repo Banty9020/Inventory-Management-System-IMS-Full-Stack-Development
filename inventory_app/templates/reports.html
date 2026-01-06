@@ -1,0 +1,98 @@
+{# inventory_project2/inventory_app/templates/reports.html #}
+
+{% extends 'base.html' %}
+{% block title %}Reports - Inventory Management{% endblock %}
+
+{% block content %}
+    <h2 style="text-align: center;">Inventory Reports</h2>
+    <p style="text-align: center; color: var(--secondary-color);">
+        This section displays various reports about your inventory.
+    </p>
+
+    <div class="report-section">
+        <h3>Stock Level Report</h3>
+        {% if all_products %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in all_products %}
+                        <tr {% if product.quantity <= low_stock_threshold %}class="low-stock-row"{% endif %}>
+                            <td>{{ product.name }}</td>
+                            <td>{{ product.quantity }}</td>
+                            <td>${{ product.price|floatformat:2 }}</td> {# Format price to 2 decimal places #}
+                            <td>{{ product.description|default:"N/A"|truncatechars:50 }}</td> {# Show N/A if no description, truncate #}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No products found to generate a stock level report.</p>
+        {% endif %}
+    </div>
+
+    <div class="report-section" style="margin-top: 40px;">
+        <h3>Low Stock Alerts (Quantity &le; {{ low_stock_threshold }})</h3>
+        {% if low_stock_products %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Current Quantity</th>
+                        <th>Price</th>
+                        <th>Action Needed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in low_stock_products %}
+                        <tr class="critical-low-stock">
+                            <td>{{ product.name }}</td>
+                            <td style="color: var(--danger-color); font-weight: bold;">{{ product.quantity }}</td>
+                            <td>${{ product.price|floatformat:2 }}</td>
+                            <td>Reorder Immediately</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Great! No products are currently at or below the low stock threshold.</p>
+        {% endif %}
+    </div>
+
+    {# Future Section for Sales Report (if you implement a Sales model) #}
+    {#
+    <div class="report-section" style="margin-top: 40px;">
+        <h3>Sales Report</h3>
+        {% if sales_data %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Product Sold</th>
+                        <th>Quantity Sold</th>
+                        <th>Total Sale Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sale in sales_data %}
+                        <tr>
+                            <td>{{ sale.date|date:"Y-m-d" }}</td>
+                            <td>{{ sale.product.name }}</td>
+                            <td>{{ sale.quantity }}</td>
+                            <td>${{ sale.total_price|floatformat:2 }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No sales data available yet.</p>
+        {% endif %}
+    </div>
+    #}
+{% endblock %}

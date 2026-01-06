@@ -1,0 +1,455 @@
+/* inventory_project2/inventory_app/static/css/styles.css */
+
+/* Google Fonts - Optional: Uncomment and choose a font */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+:root {
+    --primary-color: #007bff; /* Blue */
+    --secondary-color: #6c757d; /* Gray */
+    --accent-color: #28a745; /* Green for success/add */
+    --danger-color: #dc3545; /* Red for danger/delete */
+    --light-bg: #f8f9fa; /* Lighter background */
+    --dark-bg: #343a40; /* Dark background for header */
+    --text-color: #343a40; /* Dark text */
+    --light-text: #ffffff; /* Light text for dark backgrounds */
+    --border-color: #dee2e6; /* Light border for tables/cards */
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --border-radius: 0.25rem;
+}
+
+/* Base Styles */
+body {
+    font-family: 'Roboto', Arial, sans-serif; /* Use Roboto if imported, otherwise Arial */
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--dark-bg);
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Container */
+.container {
+    max-width: 960px;
+    margin: 30px auto; /* More vertical space */
+    background-color: var(--light-text);
+    padding: 30px; /* Increased padding */
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 12px var(--shadow-color); /* More prominent shadow */
+}
+
+/* Header & Navigation */
+header {
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+    padding: 1.2rem 0;
+    text-align: center;
+    box-shadow: 0 2px 5px var(--shadow-color);
+}
+
+header h1 {
+    color: var(--light-text); /* Ensure header text is white */
+    margin-bottom: 1rem;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex; /* Use flexbox for horizontal navigation */
+    justify-content: center; /* Center the nav items */
+}
+
+nav ul li {
+    margin: 0 15px; /* Spacing between nav items */
+}
+
+nav ul li a {
+    color: var(--light-text);
+    text-decoration: none;
+    font-weight: 500; /* Slightly bolder */
+    padding: 8px 15px;
+    border-radius: var(--border-radius);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+nav ul li a:hover,
+nav ul li a.active { /* Add 'active' class to current page link if desired via JS/Django template logic */
+    background-color: var(--primary-color);
+    color: var(--light-text);
+}
+
+/* Buttons */
+.button,
+button[type="submit"],
+input[type="submit"] {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    text-decoration: none; /* For links styled as buttons */
+    font-size: 1rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-right: 10px; /* Spacing between buttons */
+}
+
+.button:hover,
+button[type="submit"]:hover,
+input[type="submit"]:hover {
+    background-color: darken(var(--primary-color), 10%); /* Simple darken effect, or choose a specific color */
+    transform: translateY(-2px); /* Slight lift effect */
+}
+
+/* Specific button colors */
+.button.success {
+    background-color: var(--accent-color);
+}
+.button.success:hover {
+    background-color: darken(var(--accent-color), 10%);
+}
+.button.danger {
+    background-color: var(--danger-color);
+}
+.button.danger:hover {
+    background-color: darken(var(--danger-color), 10%);
+}
+
+
+/* Forms */
+form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"],
+form input[type="number"],
+form textarea {
+    width: calc(100% - 22px); /* Adjust for padding and border */
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+}
+
+form textarea {
+    resize: vertical; /* Allow vertical resizing */
+    min-height: 80px;
+}
+
+/* Table Styling (Product List) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: var(--light-text);
+    border-radius: var(--border-radius);
+    overflow: hidden; /* Ensures rounded corners apply to content */
+    box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+table thead {
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+}
+
+table th,
+table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+table th {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: var(--light-bg); /* Zebra striping */
+}
+
+table tbody tr:hover {
+    background-color: #e9ecef; /* Hover effect */
+}
+
+/* Actions column in table */
+table td.actions a {
+    margin-right: 10px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+table td.actions a:hover {
+    text-decoration: underline;
+}
+
+/* Messages (Success/Error) */
+.messages {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.messages li {
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: var(--border-radius);
+    font-weight: bold;
+}
+
+.messages li.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.messages li.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.messages li.info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    color: var(--secondary-color);
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9em;
+}
+
+/* Responsive Adjustments (Optional but Recommended) */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+    nav ul li {
+        margin: 10px 0;
+    }
+    .container {
+        margin: 15px;
+        padding: 20px;
+    }
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+    table thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+    table tr {
+        border: 1px solid var(--border-color);
+        margin-bottom: 15px;
+    }
+    table td {
+        border-bottom: 1px solid var(--border-color);
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+    }
+    table td:before {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: bold;
+    }
+    /* Data labels for responsive table */
+    table td:nth-of-type(1):before { content: "Name:"; }
+    table td:nth-of-type(2):before { content: "Description:"; }
+    table td:nth-of-type(3):before { content: "Price:"; }
+    table td:nth-of-type(4):before { content: "Quantity:"; }
+    table td:nth-of-type(5):before { content: "Actions:"; }
+}
+
+
+
+/* --- Dashboard Specific Styles --- */
+
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dashboard-header h2 {
+    color: var(--primary-color);
+    font-size: 2.2em;
+    margin-bottom: 10px;
+}
+
+.dashboard-header p {
+    font-size: 1.1em;
+    color: var(--secondary-color);
+}
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid */
+    gap: 25px; /* Space between cards */
+    margin-bottom: 40px;
+}
+
+.action-card {
+    background-color: var(--light-text);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 10px var(--shadow-color);
+    text-align: center;
+    text-decoration: none; /* Remove underline from link */
+    color: var(--text-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex; /* For icon and text alignment */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-card:hover {
+    transform: translateY(-8px); /* Lift effect on hover */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* Stronger shadow on hover */
+}
+
+.action-card i {
+    font-size: 3.5em; /* Size of the icon */
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.action-card h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: var(--dark-bg);
+}
+
+.action-card p {
+    font-size: 0.95em;
+    color: var(--secondary-color);
+}
+
+/* Optional: Summary Section Styles */
+.dashboard-section {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.dashboard-section h3 {
+    text-align: center;
+    color: var(--dark-bg);
+    margin-bottom: 25px;
+}
+
+.summary-cards {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    gap: 20px;
+}
+
+.summary-card {
+    background-color: var(--light-text);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px var(--shadow-color);
+    text-align: center;
+    flex: 1; /* Allow cards to grow/shrink */
+    min-width: 220px; /* Minimum width before wrapping */
+}
+
+.summary-card h4 {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+.summary-card .summary-value {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--dark-bg);
+}
+
+.summary-card .summary-value.warning {
+    color: var(--danger-color); /* Highlight for low stock */
+}
+
+/* Responsive adjustments for dashboard */
+@media (max-width: 600px) {
+    .quick-actions-grid {
+        grid-template-columns: 1fr; /* Stack cards on very small screens */
+    }
+    .summary-cards {
+        flex-direction: column; /* Stack summary cards */
+        align-items: center;
+    }
+    .summary-card {
+        width: 100%; /* Full width for stacked cards */
+        max-width: 300px; /* Limit width even if full width */
+    }
+}
+
+/* --- Reports Specific Styles --- */
+
+.report-section {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.report-section:last-child {
+    border-bottom: none; /* No border for the last section */
+}
+
+.report-section h3 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+/* Style for low stock rows in the main stock report */
+table tbody tr.low-stock-row {
+    background-color: #fff3cd; /* Light yellow background */
+    color: #856404; /* Dark yellow text */
+    font-weight: bold;
+}
+
+/* Style for critical low stock rows in the dedicated report */
+table tbody tr.critical-low-stock {
+    background-color: #f8d7da; /* Light red background */
+    color: var(--danger-color); /* Red text */
+    font-weight: bold;
+    border: 1px solid var(--danger-color);
+}
+
+table tbody tr.critical-low-stock td {
+    border-bottom: 1px solid #f5c6cb;
+}

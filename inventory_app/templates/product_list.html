@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Product List - Inventory Management{% endblock %}
+
+{% block content %}
+    <h2>Product List</h2>
+    <a href="{% url 'add_product' %}" class="button">Add New Product</a>
+    
+    {% if products %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Image</th> {# <-- Add this #}
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                    <tr>
+                        <td>
+                            {% if product.image %} {# Check if an image exists #}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.description }}</td>
+                        <td>${{ product.price|floatformat:2 }}</td> {# Format price #}
+                        <td>{{ product.quantity }}</td>
+                        <td>
+                            <a href="{% url 'edit_product' product.pk %}">Edit</a> |
+                            {# Add delete link here later if desired #}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No products found. <a href="{% url 'add_product' %}">Add one now!</a></p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,49 @@
+{# inventory_project2/inventory_app/templates/dashboard.html #}
+
+{% extends 'base.html' %}
+{% block title %}Dashboard - Inventory Management{% endblock %}
+
+{% block content %}
+    <div class="dashboard-header">
+        <h2>Welcome to your Dashboard, {% if user.is_authenticated %}{{ user.username }}{% else %}Guest{% endif %}!</h2>
+        <p>This is your central hub for managing inventory.</p>
+    </div>
+
+    <div class="quick-actions-grid">
+        <a href="{% url 'add_product' %}" class="action-card">
+            <i class="fas fa-plus-circle"></i>
+            <h3>Add New Product</h3>
+            <p>Quickly add new inventory items to your system.</p>
+        </a>
+
+        <a href="{% url 'product_list' %}" class="action-card">
+            <i class="fas fa-boxes"></i>
+            <h3>View All Products</h3>
+            <p>Browse and manage your entire product catalog.</p>
+        </a>
+
+        <a href="{% url 'reports' %}" class="action-card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Generate Reports</h3>
+            <p>Access insightful reports on your inventory performance.</p>
+        </a>
+    </div>
+
+    <div class="dashboard-section">
+        <h3>Inventory Summary</h3>
+        <div class="summary-cards">
+            <div class="summary-card">
+                <h4>Total Products</h4>
+                <p class="summary-value">{{ total_products }}</p> {# Dynamic data #}
+            </div>
+            <div class="summary-card">
+                <h4>Low Stock Items</h4>
+                <p class="summary-value {% if low_stock_items > 0 %}warning{% endif %}">{{ low_stock_items }}</p> {# Dynamic data with warning class #}
+            </div>
+            <div class="summary-card">
+                <h4>Total Value</h4>
+                <p class="summary-value">{{ total_inventory_value }}</p> {# Dynamic data #}
+            </div>
+        </div>
+    </div>
+{% endblock %}
